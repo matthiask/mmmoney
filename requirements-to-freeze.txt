@@ -1,7 +1,0 @@
-Django
-django-authlib
-django-canonical-domain
-granian
-psycopg[binary]
-speckenv
-towel

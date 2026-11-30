@@ -1,3 +1,24 @@
+[project]
+name = "mmmoney"
+version = "0.0.1"
+requires-python = ">=3.14,<3.15"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "django>=6.1,<6.2",
+  "django-authlib",
+  "django-canonical-domain",
+  "granian",
+  "psycopg[binary]",
+  "speckenv>=7",
+  "towel",
+]
+
+[tool.uv]
+required-version = ">=0.10"
+
 [tool.ruff]
 target-version = "py313"
 preview = true
