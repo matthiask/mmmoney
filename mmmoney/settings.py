@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 from speckenv import env
-from speckenv_django import django_database_url
+from speckenv_django import django_database_url, django_mailer_url, django_storage_url
 
 
 DEBUG = env("DEBUG", required=True)
@@ -14,12 +14,17 @@ SECURE_SSL_HOST = env("SECURE_SSL_HOST", default="")
 SECURE_SSL_REDIRECT = env("SECURE_SSL_REDIRECT", default=False, warn=True)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-ADMINS = (("Matthias Kestenholz", "mk@feinheit.ch"),)
+ADMINS = ["mk@feinheit.ch"]
 MANAGERS = ADMINS
 
 SERVER_EMAIL = "root@oekohosting.ch"
 
 DATABASES = {"default": django_database_url(env("DATABASE_URL", required=True))}
+DATABASES["default"] |= {
+    "CONN_HEALTH_CHECKS": True,
+    "CONN_MAX_AGE": 300,
+    "DISABLE_SERVER_SIDE_CURSORS": True,
+}
 # CACHES = {"default": django_cache_url(env("CACHE_URL", required=True))}
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
@@ -31,8 +36,6 @@ LANGUAGES = [("de", "German")]
 SITE_ID = 1
 USE_I18N = True
 USE_TZ = True
-MEDIA_ROOT = ""
-MEDIA_URL = ""
 STATIC_ROOT = os.path.join(BASE_DIR, "static")
 STATIC_URL = "/static/"
 
@@ -115,7 +118,19 @@ else:
     os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
 
 STORAGES = {
+    "default": django_storage_url(
+        env("STORAGE_URL", default="file:./media/?base_url=/media/"),
+        base_dir=BASE_DIR,
+    ),
     "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage",
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        if TESTING
+        else "django.contrib.staticfiles.storage.ManifestStaticFilesStorage",
     },
+}
+
+MAILERS = {
+    "default": django_mailer_url(
+        env("EMAIL_URL", default="console:" if DEBUG else "smtp:")
+    )
 }
