@@ -33,6 +33,9 @@ class Access(models.Model):
         verbose_name = _("access")
         verbose_name_plural = _("accesses")
 
+    def __str__(self):
+        return f"{self.user} @ {self.client}"
+
 
 class ListManager(SearchManager):
     search_fields = ("name",)
