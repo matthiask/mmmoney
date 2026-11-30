@@ -1,9 +1,11 @@
 .env
 .git
+.venv
+.venv-*
 media
 node_modules
 **/__pycache__
 .ruff_cache
+log
 tmp
 venv
-.venv
