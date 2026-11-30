@@ -20,7 +20,7 @@ dependencies = [
 required-version = ">=0.10"
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 preview = true
 fix = true
 show-fixes = true
@@ -87,6 +87,8 @@ lint.extend-ignore = [
   "B905",
   # No line length errors
   "E501",
+  # Mutable class attributes are idiomatic in Django
+  "RUF012",
   # Percent-formatting is fine
   "UP031",
 ]
@@ -112,16 +114,16 @@ lint.isort.combine-as-imports = true
 lint.isort.lines-after-imports = 2
 lint.mccabe.max-complexity = 15
 
+[tool.pyright]
+venv = "."
+venvPath = ".venv"
+
 [tool.coverage]
-run.branch = true
 run.omit = [
   "*migrate*",
   "*migrations*",
   "*venv*",
 ]
-report.show_missing = true
+run.branch = true
 report.skip_covered = true
-
-[tool.pyright]
-venvPath = ".venv"
-venv = "."
+report.show_missing = true

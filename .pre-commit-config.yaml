@@ -1,4 +1,4 @@
-exclude: ".yarn/|yarn.lock|package.json|conf/strings.js"
+exclude: ".yarn/|yarn.lock|package.json|conf/strings.js|.min.js$"
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -28,38 +28,38 @@ repos:
         types_or: [scss]
         require_serial: true
   - repo: https://github.com/adamchainz/django-upgrade
-    rev: 1.30.0
+    rev: 1.33.0
     hooks:
       - id: django-upgrade
-        args: [--target-version, "5.2"]
+        args: [--target-version, "6.1"]
   -   repo: https://github.com/adamchainz/djade-pre-commit
-      rev: 1.9.0
+      rev: "1.10.0"
       hooks:
       -   id: djade
-          args: [--target-version, "5.2"]
+          args: [--target-version, "6.1"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.5
+    rev: "v0.17.5"
     hooks:
       - id: ruff-check
         args: [--unsafe-fixes]
       - id: ruff-format
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: v2.16.2
+    rev: v2.30.6
     hooks:
       - id: pyproject-fmt
   - repo: https://github.com/abravalheri/validate-pyproject
-    rev: v0.25
+    rev: v0.27
     hooks:
       - id: validate-pyproject
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.4.6
+    rev: "v2.6.7"
     hooks:
       - id: biome-check
         args: [--unsafe]
         types_or: [css, javascript, json]
         verbose: true
   - repo: https://github.com/boidolr/pre-commit-images
-    rev: v1.11.1
+    rev: v1.15.0
     hooks:
       - id: optimize-avif
       - id: optimize-jpg
