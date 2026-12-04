@@ -13,7 +13,10 @@ ADD pyproject.toml uv.lock .
 RUN --mount=type=cache,id=uv-cache,target=/root/.cache/uv uv sync
 ADD . /src
 COPY conf/_env .env
-RUN chmod -R a+rX /src  # Ensure all files are readable by deploy user while keeping root ownership
+# Ensure all files are readable by the deploy user while keeping root
+# ownership. Only touch files which need it: a chmod copies the file into
+# the layer even when the mode doesn't change, and .venv is readable already.
+RUN find /src -path /src/.venv -prune -o \( ! -perm -a+r -o -type d ! -perm -a+x \) -exec chmod a+rX {} +
 RUN uv run python manage.py collectstatic --noinput && rm .env
 RUN useradd -U -m deploy
 USER deploy
