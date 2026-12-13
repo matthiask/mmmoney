@@ -12,7 +12,7 @@ dependencies = [
   "django-canonical-domain",
   "granian",
   "psycopg[binary]",
-  "speckenv>=7",
+  "speckenv>=8",
   "towel",
 ]
 
