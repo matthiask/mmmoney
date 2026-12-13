@@ -69,7 +69,10 @@
   <div class="row">
     <nav>
       <a href="{% url 'password_change' %}">{% translate "Password" %}</a>
-      <a href="{% url 'logout' %}">{% translate "Sign Out" %}</a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">{% translate "Sign Out" %}</button>
+      </form>
     </nav>
   </div>
 

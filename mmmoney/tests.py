@@ -50,6 +50,14 @@ class MmmoneyTest(TestCase):
     def test_login_page(self):
         self.assertEqual(self.client.get(reverse("login")).status_code, 200)
 
+    def test_logout(self):
+        self.client.force_login(self.alice)
+        response = self.client.get(reverse("mmmoney_entry_list"))
+        self.assertContains(response, f'action="{reverse("logout")}"')
+        self.client.post(reverse("logout"))
+        response = self.client.get(reverse("mmmoney_entry_list"))
+        self.assertEqual(response.status_code, 302)
+
     def test_htdocs(self):
         for path in ("/favicon.ico", "/manifest.json", "/icon.svg"):
             response = self.client.get(path)
