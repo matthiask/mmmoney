@@ -37,6 +37,7 @@ jobs:
       - run: uv sync
       - run: uv run manage.py check
       - run: uv run manage.py makemigrations --check --dry-run
+      - run: uv run manage.py test
 
   lint:
     runs-on: ubuntu-latest

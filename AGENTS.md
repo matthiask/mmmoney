@@ -4,10 +4,12 @@
   installs them into `.venv/`. Run commands with `uv run manage.py …`.
 - Django 6.1, Python 3.14. Settings come from the environment (`.env`, read
   by speckenv); `conf/_env` has the placeholders for building the image.
-- There are no tests. Checks: `uv run manage.py check`,
+- Tests: `PYTHONWARNINGS=all uv run manage.py test` (backend only, in
+  `mmmoney/tests.py`: access, multitenancy, personal lists, the stats).
+  Other checks: `uv run manage.py check`,
   `uv run manage.py makemigrations --check --dry-run`, `prek run -a` (ruff,
-  djade, biome, django check). CI (`.github/workflows/tests.yml`) runs the
-  same without `.env`.
+  djade, biome, django check). CI (`.github/workflows/tests.yml`) runs them
+  without `.env`.
 - Container: `Containerfile` (uv, granian with `--interface wsgi` on
   `wsgi.py`, granian also serves `static/`). The files in `htdocs/`
   (favicons, `manifest.json`) are served by `mmmoney/urls.py`.
