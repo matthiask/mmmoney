@@ -1,0 +1,7 @@
+{% comment %}
+Overrides towel's error box: field errors are shown next to their fields.
+{% endcomment %}{% load i18n %}
+<div class="message error">
+  <p>{% translate "Please correct the marked fields." %}</p>
+  {% for form in forms %}{{ form.non_field_errors }}{% endfor %}
+</div>

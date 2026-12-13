@@ -1,114 +1,116 @@
 {% extends "base.html" %}
 
-{% load i18n %}
+{% load i18n money %}
 
-{% block title %}Stats - {{ block.super }}{% endblock %}
+{% block title %}{% translate "Stats" %} - {{ block.super }}{% endblock %}
+
+{% block page-header %}<h1>{% translate "Stats" %}</h1>{% endblock %}
 
 {% block content %}
-<h1>{% translate "Stats" %}</h1>
-
-<h2>{% translate "Team" %}</h2>
-
-<table class="table stats">
-<thead>
-    <tr>
-        <th></th>
-        {% for user in users %}
-            <th>{{ user }}</th>
+<section>
+  <h2>{% translate "Team" %} {{ this_year_year }}</h2>
+  <div class="scroll">
+    <table class="stats">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "List" %}</th>
+          {% for user in users %}<th scope="col">{{ user }}</th>{% endfor %}
+          <th scope="col">{% translate "My delta" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in client_table %}
+        <tr>
+          {% for cell in row %}
+            {% if forloop.first %}
+              <th scope="row"><a href="{% url 'mmmoney_entry_list' %}?list={{ cell.pk }}&amp;date__year={{ this_year_year }}">{{ cell }}</a></th>
+            {% else %}
+              <td>{{ cell|money }}</td>
+            {% endif %}
+          {% endfor %}
+        </tr>
         {% endfor %}
-        <th>{% translate "My delta" %}</th>
-    </tr>
-</thead>
-<tbody>
-  {% for row in client_table %}
-  <tr>
-    {% for cell in row %}
-      {% if forloop.first %}
-        <th><a href="{% url 'mmmoney_entry_list' %}?list={{ cell.pk }}&amp;date__year={{ this_year_year }}">{{ cell }}</a></th>
-      {% else %}
-        <td>{{ cell|stringformat:".2f" }}</td>
-      {% endif %}
-    {% endfor %}
-  </tr>
-  {% endfor %}
-</tbody>
-<tfoot>
-  <tr>
-    <th>{% translate "Sum" %} {{ this_year_year }}</th>
-    {% for cell in client_sum %}
-      <td>{{ cell|stringformat:".2f" }}</td>
-    {% endfor %}
-  </tr>
-  <tr>
-    <th>Bis und mit {{ last_year_year }}</th>
-    {% for value in until_last_year_sum %}
-      <td>{{ value|stringformat:".2f" }}</td>
-    {% endfor %}
-  </tr>
-  <tr>
-    <th>{% translate "Total" %}</th>
-    {% for cell in total_sum %}
-      <td>{{ cell|stringformat:".2f" }}</td>
-    {% endfor %}
-  </tr>
-</tfoot>
-</table>
-
-<h2>{% translate "Lists over the years" %}</h2>
-<table class="table stats">
-  <thead>
-    <tr>
-      <th></th>
-      {% for year in years %}<th>{{ year }}</th>{% endfor %}
-    </tr>
-  </thead>
-  <tbody>
-    {% for list in list_table %}
-    <tr>
-      {% for cell in list %}
-      {% if forloop.first %}
-        <th><a href="{% url 'mmmoney_entry_list' %}?list={{ cell.pk }}">{{ cell }}</a></th>
-      {% else %}
-        <td><a href="{% url 'mmmoney_entry_list' %}?list={{ list.0.pk }}&amp;date__year={{ cell.1 }}">{{ cell.0|stringformat:".2f" }}</a></td>
-      {% endif %}
-      {% endfor %}
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{% translate "Sum" %} {{ this_year_year }}</th>
+          {% for cell in client_sum %}<td>{{ cell|money }}</td>{% endfor %}
+        </tr>
+        <tr>
+          <th scope="row">{% blocktranslate with year=last_year_year %}Up to {{ year }}{% endblocktranslate %}</th>
+          {% for value in until_last_year_sum %}<td>{{ value|money }}</td>{% endfor %}
+        </tr>
+        <tr class="total">
+          <th scope="row">{% translate "Total" %}</th>
+          {% for cell in total_sum %}<td>{{ cell|money }}</td>{% endfor %}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
 
 {% if personal_table %}
-<h2>{% translate "Personal" %}</h2>
-<table class="table stats">
-<thead>
-  <tr>
-    <th>{% translate "List" %}</th>
-    <th>{% translate "Total" %}</th>
-  </tr>
-</thead>
-<tbody>
-  {% for list, total in personal_table %}
-  <tr>
-    <th>{{ list }}</th>
-    <td>{{ total|stringformat:".2f" }}</td>
-  </tr>
-  {% endfor %}
-</tbody>
-<tfoot>
-  <tr>
-    <th>{% translate "Sum" %}</th>
-    <td>{{ personal_sum|stringformat:".2f" }}</td>
-  </tr>
-  <tr>
-    <th>Bis und mit {{ last_year_year }}</th>
-    <td>{{ personal_until_last_year_sum|stringformat:".2f" }}</td>
-  </tr>
-  <tr>
-    <th>{% translate "Total" %}</th>
-    <td>{{ personal_sum|add:personal_until_last_year_sum|stringformat:".2f" }}</td>
-  </tr>
-</tfoot>
-</table>
+<section>
+  <h2>{% translate "Personal" %}</h2>
+  <div class="scroll">
+    <table class="stats">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "List" %}</th>
+          <th scope="col">{% translate "Total" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for list, total in personal_table %}
+        <tr>
+          <th scope="row">{{ list }}</th>
+          <td>{{ total|money }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{% translate "Sum" %} {{ this_year_year }}</th>
+          <td>{{ personal_sum|money }}</td>
+        </tr>
+        <tr>
+          <th scope="row">{% blocktranslate with year=last_year_year %}Up to {{ year }}{% endblocktranslate %}</th>
+          <td>{{ personal_until_last_year_sum|money }}</td>
+        </tr>
+        <tr class="total">
+          <th scope="row">{% translate "Total" %}</th>
+          <td>{{ personal_sum|add:personal_until_last_year_sum|money }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
 {% endif %}
 
+<section>
+  <h2>{% translate "Lists over the years" %}</h2>
+  <div class="scroll">
+    <table class="stats">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "List" %}</th>
+          {% for year in years %}<th scope="col">{{ year }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for list in list_table %}
+        <tr>
+          {% for cell in list %}
+          {% if forloop.first %}
+            <th scope="row"><a href="{% url 'mmmoney_entry_list' %}?list={{ cell.pk }}">{{ cell }}</a></th>
+          {% else %}
+            <td><a href="{% url 'mmmoney_entry_list' %}?list={{ list.0.pk }}&amp;date__year={{ cell.1 }}">{{ cell.0|money }}</a></td>
+          {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
 {% endblock content %}

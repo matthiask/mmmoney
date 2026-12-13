@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% load i18n money towel_form_tags %}
+
+{% block title %}{{ title }} - {{ block.super }}{% endblock %}
+
+{% block page-header %}<h1>{{ title }}</h1>{% endblock %}
+
+{% block content %}
+<dl class="summary">
+  <dt>{% translate "notes"|capfirst %}</dt>
+  <dd>{{ object.notes }}</dd>
+  <dt>{% translate "list"|capfirst %}</dt>
+  <dd>{{ object.list }}</dd>
+  <dt>{% translate "paid by"|capfirst %}</dt>
+  <dd>{{ object.paid_by }}</dd>
+  <dt>{% translate "date"|capfirst %}</dt>
+  <dd>{{ object.date|date:"j. F Y" }}</dd>
+  <dt>{% translate "total"|capfirst %}</dt>
+  <dd class="amount">{{ object.total|money }}</dd>
+</dl>
+
+<form method="post" action="{{ request.get_full_path|default:"." }}">
+  {% csrf_token %}
+  {% form_errors form %}
+  {% form_items form %}
+  <div class="form-actions">
+    <button type="submit" class="danger">{% translate "delete"|capfirst %}</button>
+    <a href="{{ object.get_absolute_url }}">{% translate "cancel"|capfirst %}</a>
+  </div>
+</form>
+{% endblock content %}

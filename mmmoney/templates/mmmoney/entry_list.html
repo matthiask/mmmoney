@@ -1,20 +1,44 @@
 {% extends "resources/object_list.html" %}
 
+{% load i18n money %}
+
+{% block title %}{{ verbose_name_plural|capfirst }} - mmmoney{% endblock %}
+
+{% block page-header %}
+<h1>
+  {{ verbose_name_plural|capfirst }}
+  {% if paginator %}<span class="count">{{ paginator.count }}</span>{% endif %}
+</h1>
+{% endblock page-header %}
+
+{% block search %}
+<form class="searchbox" method="get" action=".">
+  <input type="hidden" name="s" value="1">
+  {{ search_form.query }}
+  {{ search_form.list }}
+  {{ search_form.date__year }}
+  <button type="submit">{% translate "Search" %}</button>
+  {% if search_form.searching %}<a href="?clear=1">{% translate "Reset" %}</a>{% endif %}
+</form>
+{% endblock search %}
+
 {% block objects %}
-<table class="table entries">
-{% for object in object_list.select_related %}
+<table class="entries">
+{% for object in object_list %}
   {% ifchanged object.date %}
-    <tr>
-      <th colspan="3">{{ object.date|date:"d.m.Y" }}</th>
-    </tr>
+  <tr class="day">
+    <th colspan="2" scope="colgroup">{{ object.date|date:"l, j. F Y" }}</th>
+  </tr>
   {% endifchanged %}
   <tr>
-    <th><a href="{{ object.get_absolute_url }}">
-      {{ object.list }}{% if object.notes %}: {{ object.notes }}{% endif %}
-    </a></th>
-    <td>{{ object.paid_by.first_name|default:object.paid_by }}</td>
-    <td>{{ object.total|stringformat:".2f" }}</td>
+    <td>
+      <a href="{{ object.get_absolute_url }}">{{ object.notes }}</a>
+      <span class="meta">{{ object.list }} · {{ object.paid_by.first_name|default:object.paid_by }}</span>
+    </td>
+    <td class="amount">{{ object.total|money }}</td>
   </tr>
+{% empty %}
+  <tr><td>{% translate "No entries found." %}</td></tr>
 {% endfor %}
 </table>
 {% endblock objects %}

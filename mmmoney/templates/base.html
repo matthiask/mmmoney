@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" >
-{% load i18n markcurrent static towel_form_tags %}
-
+{% load i18n markcurrent static %}
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="shortcut icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,68 +15,37 @@
 </head>
 <body>
 
-  <nav class="top-bar">
-    <h1><a id="logo" href="/">mmmoney</a></h1>
-
-    {% block navigation %}
-      {% if request.user.is_authenticated %}
-        <nav>
-          {% markcurrent request.path %}
-          <a href="{% url 'mmmoney_entry_add' %}">{% translate "Add" %}</a>
-          <a href="{% url 'mmmoney_entry_stats' %}">{% translate "Stats" %}</a>
-          {% endmarkcurrent %}
-        </nav>
-      {% endif %}
-    {% endblock navigation %}
-  </nav>
-
+<header class="top-bar">
+  <a class="logo" href="/">mmmoney</a>
+  {% block navigation %}
+    {% if request.user.is_authenticated %}
+      <nav class="main-nav">
+        {% markcurrent request.path %}
+        <a href="{% url 'mmmoney_entry_stats' %}">{% translate "Stats" %}</a>
+        <a class="button" href="{% url 'mmmoney_entry_add' %}">{% translate "Add" %}</a>
+        {% endmarkcurrent %}
+      </nav>
+    {% endif %}
+  {% endblock navigation %}
+</header>
 
 {% block main %}
-  <div class="row">
-    <div class="large-12 columns">
-      {% block page-header %}
-        {% if verbose_name_plural %}
-          <div class="page-header">
-            <h1>
-              {{ verbose_name_plural|capfirst }}
-              {% if paginator %}
-              <small>
-                {{ page.start_index }} - {{ page.end_index }}
-                / {{ paginator.count }}
+<main class="page">
+  {% block page-header %}{% endblock %}
+  {% block messages %}{% include "_messages.html" %}{% endblock %}
+  {% block content %}{% endblock %}
+</main>
 
-                {% if search_form.searching %}
-                {% with total=view.get_queryset.count %}
-                {% if total and paginator.count != total %}
-                  (<a href="?clear=1">{% blocktranslate %}{{ total }} total{% endblocktranslate %}</a>)
-                {% endif %}
-                {% endwith %}
-                {% endif %}
-              </small>
-              {% endif %}
-            </h1>
-          </div>
-        {% endif %}
-      {% endblock page-header %}
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="large-12 columns">
-      {% block messages %}{% include "_messages.html" %}{% endblock %}
-      {% block content %}{% endblock %}
-    </div>
-  </div>
-
-  <div class="row">
-    <nav>
-      <a href="{% url 'password_change' %}">{% translate "Password" %}</a>
-      <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">{% translate "Sign Out" %}</button>
-      </form>
-    </nav>
-  </div>
-
+{% if request.user.is_authenticated %}
+<footer class="page footer">
+  <span>{{ request.user }}</span>
+  <a href="{% url 'password_change' %}">{% translate "Password" %}</a>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="link">{% translate "Sign Out" %}</button>
+  </form>
+</footer>
+{% endif %}
 {% endblock main %}
 </body>
 </html>

@@ -7,7 +7,7 @@ from django.contrib.auth.models import User
 from django.db.models import Q, Sum
 from django.forms.models import modelform_factory
 from django.shortcuts import redirect
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_lazy
 from towel import resources
 from towel.mt import AccessDecorator
 from towel.mt.forms import ModelForm, SearchForm
@@ -21,7 +21,12 @@ access = AccessDecorator()
 
 
 class EntrySearchForm(SearchForm):
-    list = forms.ModelChoiceField(List.objects.all(), label="", required=False)
+    list = forms.ModelChoiceField(
+        List.objects.all(),
+        label="",
+        required=False,
+        empty_label=gettext_lazy("All lists"),
+    )
     date__year = forms.IntegerField(label="", required=False, widget=forms.HiddenInput)
 
 
@@ -43,6 +48,7 @@ class EntryForm(ModelForm):
             "date": DateInput,
             "paid_by": forms.RadioSelect,
             "list": forms.RadioSelect,
+            "total": forms.NumberInput(attrs={"inputmode": "decimal", "step": "0.01"}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -93,6 +99,7 @@ class EntryMixin(MultitenancyMixin):
             super()
             .get_queryset()
             .filter(Q(list__personal=None) | Q(list__personal=self.request.user.id))
+            .select_related("list", "paid_by")
         )
 
     def get_form_class(self):

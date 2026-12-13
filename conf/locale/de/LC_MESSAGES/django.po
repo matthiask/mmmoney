@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 09:39+0100\n"
+"POT-Creation-Date: 2026-12-13 09:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,6 +52,7 @@ msgid "personal list"
 msgstr "Persönliche Liste"
 
 #: mmmoney/models.py:67 mmmoney/models.py:112
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:13
 msgid "list"
 msgstr "Liste"
 
@@ -68,10 +69,12 @@ msgid "created"
 msgstr "Erstellt"
 
 #: mmmoney/models.py:103
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:17
 msgid "date"
 msgstr "Datum"
 
 #: mmmoney/models.py:108
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:15
 msgid "paid by"
 msgstr "Bezahlt von"
 
@@ -80,10 +83,12 @@ msgid "currency"
 msgstr "Währung"
 
 #: mmmoney/models.py:120
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:19
 msgid "total"
 msgstr "Total"
 
 #: mmmoney/models.py:121
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:11
 msgid "notes"
 msgstr "Bemerkungen"
 
@@ -95,84 +100,119 @@ msgstr "Eintrag"
 msgid "entries"
 msgstr "Einträge"
 
-#: mmmoney/resources.py:84
+#: mmmoney/resources.py:28
+msgid "All lists"
+msgstr "Alle Listen"
+
+#: mmmoney/resources.py:90
 #, python-format
 msgid "You are not allowed to delete %s."
 msgstr "Sie dürfen %s nicht löschen."
 
-#: mmmoney/resources.py:114
+#: mmmoney/resources.py:121
 #, python-format
 msgid "The %(verbose_name)s has been successfully saved."
 msgstr "%(verbose_name)s wurde erfolgreich gespeichert."
 
-#: mmmoney/templates/base.html:24
-msgid "Add"
-msgstr "Neu"
-
-#: mmmoney/templates/base.html:25 mmmoney/templates/mmmoney/entry_stats.html:8
+#: mmmoney/templates/base.html:24 mmmoney/templates/mmmoney/entry_stats.html:5
+#: mmmoney/templates/mmmoney/entry_stats.html:7
 msgid "Stats"
 msgstr "Stats"
 
-#: mmmoney/templates/base.html:49
-#, python-format
-msgid "%(total)s total"
-msgstr "%(total)s total"
+#: mmmoney/templates/base.html:25
+msgid "Add"
+msgstr "Neu"
 
-#: mmmoney/templates/base.html:71
+#: mmmoney/templates/base.html:42
 msgid "Password"
 msgstr "Passwort"
 
-#: mmmoney/templates/base.html:72
+#: mmmoney/templates/base.html:45
 msgid "Sign Out"
 msgstr "Abmelden"
 
-#: mmmoney/templates/mmmoney/entry_form.html:30
-msgid "save"
-msgstr "sichern"
-
-#: mmmoney/templates/mmmoney/entry_form.html:33
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:28
+#: mmmoney/templates/mmmoney/entry_form.html:21
 msgid "delete"
 msgstr "löschen"
 
-#: mmmoney/templates/mmmoney/entry_stats.html:10
+#: mmmoney/templates/mmmoney/entry_delete_confirmation.html:29
+msgid "cancel"
+msgstr "abbrechen"
+
+#: mmmoney/templates/mmmoney/entry_form.html:19
+#: mmmoney/templates/registration/password_change_form.html:15
+msgid "save"
+msgstr "sichern"
+
+#: mmmoney/templates/mmmoney/entry_list.html:20
+msgid "Search"
+msgstr "Suchen"
+
+#: mmmoney/templates/mmmoney/entry_list.html:21
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: mmmoney/templates/mmmoney/entry_list.html:41
+msgid "No entries found."
+msgstr "Keine Einträge gefunden."
+
+#: mmmoney/templates/mmmoney/entry_stats.html:11
 msgid "Team"
 msgstr "Team"
 
-#: mmmoney/templates/mmmoney/entry_stats.html:19
-msgid "My delta"
-msgstr "Mein Delta"
-
-#: mmmoney/templates/mmmoney/entry_stats.html:37
-#: mmmoney/templates/mmmoney/entry_stats.html:99
-msgid "Sum"
-msgstr "Summe"
-
-#: mmmoney/templates/mmmoney/entry_stats.html:49
-#: mmmoney/templates/mmmoney/entry_stats.html:86
-#: mmmoney/templates/mmmoney/entry_stats.html:107
-msgid "Total"
-msgstr "Total"
-
-#: mmmoney/templates/mmmoney/entry_stats.html:57
-msgid "Lists over the years"
-msgstr "Listen nach Jahr"
-
-#: mmmoney/templates/mmmoney/entry_stats.html:81
-msgid "Personal"
-msgstr "Persönlich"
-
-#: mmmoney/templates/mmmoney/entry_stats.html:85
+#: mmmoney/templates/mmmoney/entry_stats.html:16
+#: mmmoney/templates/mmmoney/entry_stats.html:59
+#: mmmoney/templates/mmmoney/entry_stats.html:96
 msgid "List"
 msgstr "Liste"
 
-#: mmmoney/templates/registration/login.html:5
-#: mmmoney/templates/registration/login.html:10
-msgid "Welcome!"
-msgstr "Willkommen!"
+#: mmmoney/templates/mmmoney/entry_stats.html:18
+msgid "My delta"
+msgstr "Mein Delta"
 
-#: mmmoney/templates/registration/login.html:17
+#: mmmoney/templates/mmmoney/entry_stats.html:36
+#: mmmoney/templates/mmmoney/entry_stats.html:73
+msgid "Sum"
+msgstr "Summe"
+
+#: mmmoney/templates/mmmoney/entry_stats.html:40
+#: mmmoney/templates/mmmoney/entry_stats.html:77
+#, python-format
+msgid "Up to %(year)s"
+msgstr "Bis und mit %(year)s"
+
+#: mmmoney/templates/mmmoney/entry_stats.html:44
+#: mmmoney/templates/mmmoney/entry_stats.html:60
+#: mmmoney/templates/mmmoney/entry_stats.html:81
+msgid "Total"
+msgstr "Total"
+
+#: mmmoney/templates/mmmoney/entry_stats.html:54
+msgid "Personal"
+msgstr "Persönlich"
+
+#: mmmoney/templates/mmmoney/entry_stats.html:91
+msgid "Lists over the years"
+msgstr "Listen nach Jahr"
+
+#: mmmoney/templates/registration/login.html:5
+#: mmmoney/templates/registration/login.html:9
+#: mmmoney/templates/registration/login.html:16
 msgid "Sign in"
 msgstr "Anmelden"
+
+#: mmmoney/templates/registration/login.html:17
+msgid "Sign in with Google"
+msgstr "Mit Google anmelden"
+
+#: mmmoney/templates/registration/password_change_done.html:10
+msgid "Back to the entries"
+msgstr "Zurück zu den Einträgen"
+
+#: mmmoney/templates/towel/_form_errors.html:5
+msgid "Please correct the marked fields."
+msgstr "Bitte korrigieren Sie die markierten Felder."
 
 #: mmmoney/views.py:21
 msgid "No user with email address or user inactive."

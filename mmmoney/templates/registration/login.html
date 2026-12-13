@@ -2,21 +2,20 @@
 
 {% load i18n towel_form_tags %}
 
-{% block title %}{% translate "Welcome!" %} - {{ block.super }}{% endblock %}
+{% block title %}{% translate "Sign in" %} - {{ block.super }}{% endblock %}
 
 {% block main %}
-<div class="row">
-  <div class="large-6 large-centered columns">
-    <h1>{% translate "Welcome!" %}</h1>
-    {% include "_messages.html" %}
-    <form method="post" action=".">
-      {% csrf_token %}
-      {% form_errors form %}
-      {% for field in form %}{% form_item field %}{% endfor %}
-
-      <button type="submit" class="button">{% translate "Sign in" %}</button>
-      <a style="float:right" href="../oauth/" class="button">SSO</a>
-    </form>
-  </div>
-</div>
+<main class="page narrow">
+  <h1>{% translate "Sign in" %}</h1>
+  {% include "_messages.html" %}
+  <form method="post" action=".">
+    {% csrf_token %}
+    {% if form.errors %}{% form_errors form %}{% endif %}
+    {% for field in form %}{% form_item field %}{% endfor %}
+    <div class="form-actions">
+      <button type="submit">{% translate "Sign in" %}</button>
+      <a href="{% url 'oauth' %}" class="button secondary">{% translate "Sign in with Google" %}</a>
+    </div>
+  </form>
+</main>
 {% endblock main %}

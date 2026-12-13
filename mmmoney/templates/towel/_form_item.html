@@ -1,0 +1,19 @@
+{% comment %}
+Overrides towel's form item: radio groups get a fieldset with a legend, and
+no asterisks (every field of the entry form is required).
+{% endcomment %}{% if "list" in type_class %}
+<fieldset class="field choices{% if item.errors %} invalid{% endif %} {{ type_class }}">
+  <legend>{{ item.label }}</legend>
+  {{ item }}
+  {{ item.errors }}
+</fieldset>
+{% elif "hidden" in type_class %}
+  {{ item }}
+{% else %}
+<div class="field{% if item.errors %} invalid{% endif %} {{ type_class }}">
+  {% if is_checkbox %}{{ item }}{% endif %}
+  <label for="{{ item.auto_id }}">{{ item.label }}{% if item.field.help_text %} <span class="help">{{ item.field.help_text }}</span>{% endif %}</label>
+  {% if not is_checkbox %}{{ item }}{% endif %}
+  {{ item.errors }}
+</div>
+{% endif %}

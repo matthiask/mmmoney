@@ -8,7 +8,7 @@ from mmmoney import views
 HTDOCS = "htdocs"
 
 urlpatterns = [
-    path("accounts/oauth/", views.oauth),
+    path("accounts/oauth/", views.oauth, name="oauth"),
     path("accounts/", include("django.contrib.auth.urls")),
     path("admin/", admin.site.urls),
     path("favicon.ico", serve, {"document_root": HTDOCS, "path": "favicon.ico"}),

@@ -1,38 +1,25 @@
-{% extends base_template|default:"base.html" %}
+{% extends "base.html" %}
 
-{% load i18n towel_form_tags verbose_name_tags %}
+{% load i18n towel_form_tags %}
 
-{% block title %}{{ title }}{% if block.super %} - {{ block.super }}{% endif %}{% endblock %}
+{% block title %}{{ title }} - {{ block.super }}{% endblock %}
 
-{% block page-header %}
-<h1>
-  {% if object %}<a href="{{ object.get_absolute_url }}">{{ title }}</a>
-  {% else %}{{ title }}
-  {% endif %}
-</h1>
-{% endblock page-header %}
+{% block page-header %}<h1>{{ title }}</h1>{% endblock %}
 
 {% block content %}
-<form method="post" action="{{ request.get_full_path|default:"." }}"
-  enctype="multipart/form-data" class="form form-horizontal">
-{% csrf_token %}
-{% form_errors form %}
+<form method="post" action="{{ request.get_full_path|default:"." }}" class="entry-form">
+  {% csrf_token %}
+  {% form_errors form %}
 
-<fieldset>
   {% for field in form %}
-    {% if field.is_hidden %}{{ field }}
-    {% else %}{% form_item field %}
-    {% endif %}
+    {% form_item field %}
   {% endfor %}
-</fieldset>
 
-<div class="form-actions">
-    <button class="button" type="submit">{% translate "save"|capfirst %}</button>
-
+  <div class="form-actions">
+    <button type="submit">{% translate "save"|capfirst %}</button>
     {% if object %}
-    <a href="{{ object.urls.delete }}" class="button alert right">{% translate "delete"|capfirst %}</a>
+      <a href="{{ object.urls.delete }}" class="danger">{% translate "delete"|capfirst %}</a>
     {% endif %}
-</div>
-
+  </div>
 </form>
 {% endblock content %}
