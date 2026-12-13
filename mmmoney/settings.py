@@ -17,7 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ADMINS = ["mk@feinheit.ch"]
 MANAGERS = ADMINS
 
-SERVER_EMAIL = "root@oekohosting.ch"
+DEFAULT_FROM_EMAIL = SERVER_EMAIL = "no-reply@feinheit.ch"
 
 DATABASES = {"default": django_database_url(env("DATABASE_URL", required=True))}
 DATABASES["default"] |= {
