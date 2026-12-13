@@ -33,6 +33,7 @@ SECRET_KEY = env("SECRET_KEY", required=True)
 TIME_ZONE = "Europe/Zurich"
 LANGUAGE_CODE = "de-ch"
 LANGUAGES = [("de", "German")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 SITE_ID = 1
 USE_I18N = True
 USE_TZ = True

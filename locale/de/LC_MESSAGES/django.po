@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-09-18 10:16+0200\n"
+"POT-Creation-Date: 2026-12-13 09:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
-#: mmmoney/models.py:14 mmmoney/models.py:17 mmmoney/models.py:28
-#: mmmoney/models.py:45 mmmoney/models.py:91
+#: mmmoney/models.py:14 mmmoney/models.py:17 mmmoney/models.py:29
+#: mmmoney/models.py:51 mmmoney/models.py:99
 msgid "client"
 msgstr "Mandant"
 
@@ -27,108 +27,104 @@ msgstr "Mandant"
 msgid "clients"
 msgstr "Mandanten"
 
-#: mmmoney/models.py:29
+#: mmmoney/models.py:31
 msgid "user"
 msgstr "Benutzer"
 
-#: mmmoney/models.py:32
+#: mmmoney/models.py:34
 msgid "access"
 msgstr "Zugang"
 
-#: mmmoney/models.py:33
+#: mmmoney/models.py:35
 msgid "accesses"
 msgstr "Zugänge"
 
-#: mmmoney/models.py:46
+#: mmmoney/models.py:53
 msgid "name"
 msgstr "Name"
 
-#: mmmoney/models.py:47
+#: mmmoney/models.py:54
 msgid "ordering"
 msgstr "Sortierung"
 
-#: mmmoney/models.py:51
+#: mmmoney/models.py:58
 msgid "personal list"
 msgstr "Persönliche Liste"
 
-#: mmmoney/models.py:60 mmmoney/models.py:97
+#: mmmoney/models.py:67 mmmoney/models.py:112
 msgid "list"
 msgstr "Liste"
 
-#: mmmoney/models.py:61
+#: mmmoney/models.py:68
 msgid "lists"
 msgstr "Listen"
 
-#: mmmoney/models.py:69
+#: mmmoney/models.py:76
 msgid "Personal list client does not match with list client."
 msgstr "Mandant stimmt nicht überein."
 
-#: mmmoney/models.py:93
+#: mmmoney/models.py:102
 msgid "created"
 msgstr "Erstellt"
 
-#: mmmoney/models.py:94
+#: mmmoney/models.py:103
 msgid "date"
 msgstr "Datum"
 
-#: mmmoney/models.py:96
+#: mmmoney/models.py:108
 msgid "paid by"
 msgstr "Bezahlt von"
 
-#: mmmoney/models.py:99
+#: mmmoney/models.py:115
 msgid "currency"
 msgstr "Währung"
 
-#: mmmoney/models.py:104
+#: mmmoney/models.py:120
 msgid "total"
 msgstr "Total"
 
-#: mmmoney/models.py:105
+#: mmmoney/models.py:121
 msgid "notes"
 msgstr "Bemerkungen"
 
-#: mmmoney/models.py:111
+#: mmmoney/models.py:127
 msgid "entry"
 msgstr "Eintrag"
 
-#: mmmoney/models.py:112
+#: mmmoney/models.py:128
 msgid "entries"
 msgstr "Einträge"
 
-#: mmmoney/resources.py:67
+#: mmmoney/resources.py:84
 #, python-format
 msgid "You are not allowed to delete %s."
-msgstr ""
+msgstr "Sie dürfen %s nicht löschen."
 
-#: mmmoney/resources.py:80
+#: mmmoney/resources.py:114
 #, python-format
 msgid "The %(verbose_name)s has been successfully saved."
 msgstr "%(verbose_name)s wurde erfolgreich gespeichert."
 
-#: mmmoney/templates/base.html:36
+#: mmmoney/templates/base.html:24
 msgid "Add"
 msgstr "Neu"
 
-#: mmmoney/templates/base.html:39 mmmoney/templates/mmmoney/entry_stats.html:8
+#: mmmoney/templates/base.html:25 mmmoney/templates/mmmoney/entry_stats.html:8
 msgid "Stats"
 msgstr "Stats"
 
-#: mmmoney/templates/base.html:53
-msgid "Change my password"
-msgstr "Passwort ändern"
-
-#: mmmoney/templates/base.html:89
-msgid "Reset"
-msgstr "Zurücksetzen"
-
-#: mmmoney/templates/base.html:92
-msgid "Search"
-msgstr "Suche"
-
-#: mmmoney/templates/base.html:118
+#: mmmoney/templates/base.html:49
 #, python-format
 msgid "%(total)s total"
 msgstr "%(total)s total"
+
+#: mmmoney/templates/base.html:71
+msgid "Password"
+msgstr "Passwort"
+
+#: mmmoney/templates/base.html:72
+msgid "Sign Out"
+msgstr "Abmelden"
 
 #: mmmoney/templates/mmmoney/entry_form.html:30
 msgid "save"
@@ -147,21 +143,25 @@ msgid "My delta"
 msgstr "Mein Delta"
 
 #: mmmoney/templates/mmmoney/entry_stats.html:37
-#: mmmoney/templates/mmmoney/entry_stats.html:75
+#: mmmoney/templates/mmmoney/entry_stats.html:99
 msgid "Sum"
 msgstr "Summe"
 
 #: mmmoney/templates/mmmoney/entry_stats.html:49
-#: mmmoney/templates/mmmoney/entry_stats.html:62
-#: mmmoney/templates/mmmoney/entry_stats.html:83
+#: mmmoney/templates/mmmoney/entry_stats.html:86
+#: mmmoney/templates/mmmoney/entry_stats.html:107
 msgid "Total"
 msgstr "Total"
 
 #: mmmoney/templates/mmmoney/entry_stats.html:57
+msgid "Lists over the years"
+msgstr "Listen nach Jahr"
+
+#: mmmoney/templates/mmmoney/entry_stats.html:81
 msgid "Personal"
 msgstr "Persönlich"
 
-#: mmmoney/templates/mmmoney/entry_stats.html:61
+#: mmmoney/templates/mmmoney/entry_stats.html:85
 msgid "List"
 msgstr "Liste"
 
@@ -174,19 +174,10 @@ msgstr "Willkommen!"
 msgid "Sign in"
 msgstr "Anmelden"
 
-#: mmmoney/views.py:22
+#: mmmoney/views.py:21
 msgid "No user with email address or user inactive."
-msgstr ""
+msgstr "Kein aktiver Benutzer mit dieser E-Mail-Adresse."
 
-#: mmmoney/views.py:25
+#: mmmoney/views.py:24
 msgid "Did not get an email address. Please try again."
-msgstr ""
-
-#~ msgid "Invalid request."
-#~ msgstr "Ungültige Anfrage."
-
-#~ msgid "By:"
-#~ msgstr "Nach:"
-
-#~ msgid "User"
-#~ msgstr "Benutzer"
+msgstr "Keine E-Mail-Adresse erhalten. Bitte nochmals versuchen."
