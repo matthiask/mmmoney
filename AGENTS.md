@@ -26,6 +26,9 @@
   `conf/icon/maskable.svg` are its full-bleed variants (Apple touch icon,
   maskable manifest icon) with the same artwork. `conf/icon/build.sh`
   generates the PNGs and `favicon.ico` in `htdocs/` (ImageMagick).
+  After changing the icon, raise the `?v=` in `base.html` and
+  `manifest.json`: browsers (Firefox on Android especially) keep icons by
+  URL and don't fetch them again.
 - The site runs in the cluster. What's deployed is in the argocd repository
   (`~/projects/argocd`, `git pull` first): `mmmoney/values.yaml` has the
   deployed commit (`version:`) and the environment (`env:`). Deploy with
