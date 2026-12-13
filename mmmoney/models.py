@@ -1,8 +1,9 @@
-from datetime import date, datetime
+from datetime import date
 
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from towel.managers import SearchManager
 from towel.resources.urls import model_resource_urls
@@ -98,7 +99,7 @@ class Entry(models.Model):
         Client, on_delete=models.CASCADE, verbose_name=_("client")
     )
 
-    created = models.DateTimeField(_("created"), default=datetime.now)
+    created = models.DateTimeField(_("created"), default=timezone.now)
     date = models.DateField(_("date"), default=date.today)
 
     paid_by = models.ForeignKey(
