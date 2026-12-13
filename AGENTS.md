@@ -13,6 +13,15 @@
 - Container: `Containerfile` (uv, granian with `--interface wsgi` on
   `wsgi.py`, granian also serves `static/`). The files in `htdocs/`
   (favicons, `manifest.json`) are served by `mmmoney/urls.py`.
+- Translations: `uv run manage.py makemessages -l de --no-obsolete`, fill
+  in `conf/locale/de/LC_MESSAGES/django.po`, then
+  `uv run manage.py compilemessages -l de --ignore .venv`.
+- UI: server-rendered templates and one stylesheet
+  (`mmmoney/static/mmmoney/mmmoney.css`), no build step. The project
+  overrides towel's `towel/_form_item.html` and `towel/_form_errors.html`.
+  Amounts go through the `money` filter (`1’234.50`). Keep the UI plain
+  and functional, see https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb
+  (no decorative badges, gradients, cards or marketing copy).
 - The site runs in the cluster. What's deployed is in the argocd repository
   (`~/projects/argocd`, `git pull` first): `mmmoney/values.yaml` has the
   deployed commit (`version:`) and the environment (`env:`). Deploy with
