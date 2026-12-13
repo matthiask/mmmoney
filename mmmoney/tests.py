@@ -59,7 +59,12 @@ class MmmoneyTest(TestCase):
         self.assertEqual(response.status_code, 302)
 
     def test_htdocs(self):
-        for path in ("/favicon.ico", "/manifest.json", "/icon.svg"):
+        for path in (
+            "/favicon.ico",
+            "/manifest.json",
+            "/icon.svg",
+            "/icon-maskable-512.png",
+        ):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200, path)
             # Read the FileResponse, closing it would close the DB connection

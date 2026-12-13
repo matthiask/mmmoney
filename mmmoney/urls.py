@@ -11,16 +11,18 @@ urlpatterns = [
     path("accounts/oauth/", views.oauth, name="oauth"),
     path("accounts/", include("django.contrib.auth.urls")),
     path("admin/", admin.site.urls),
-    path("favicon.ico", serve, {"document_root": HTDOCS, "path": "favicon.ico"}),
-    path("favicon.png", serve, {"document_root": HTDOCS, "path": "favicon.png"}),
-    path("icon.svg", serve, {"document_root": HTDOCS, "path": "icon.svg"}),
-    path(
-        "apple-touch-icon.png",
-        serve,
-        {"document_root": HTDOCS, "path": "apple-touch-icon.png"},
+    *(
+        path(name, serve, {"document_root": HTDOCS, "path": name})
+        for name in (
+            "favicon.ico",
+            "favicon.png",
+            "icon.svg",
+            "apple-touch-icon.png",
+            "icon-192.png",
+            "icon-512.png",
+            "icon-maskable-512.png",
+            "manifest.json",
+        )
     ),
-    path("icon-192.png", serve, {"document_root": HTDOCS, "path": "icon-192.png"}),
-    path("icon-512.png", serve, {"document_root": HTDOCS, "path": "icon-512.png"}),
-    path("manifest.json", serve, {"document_root": HTDOCS, "path": "manifest.json"}),
     path("", include("mmmoney.resources")),
 ]
