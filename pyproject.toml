@@ -7,7 +7,7 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-  "django>=6.1,<6.2",
+  "django>=6.1.4,<6.2",
   "django-authlib",
   "django-canonical-domain",
   "granian",
