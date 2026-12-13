@@ -22,6 +22,10 @@
   Amounts go through the `money` filter (`1’234.50`). Keep the UI plain
   and functional, see https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb
   (no decorative badges, gradients, cards or marketing copy).
+- Icons: `htdocs/icon.svg` is the source, `conf/icon/square.svg` and
+  `conf/icon/maskable.svg` are its full-bleed variants (Apple touch icon,
+  maskable manifest icon) with the same artwork. `conf/icon/build.sh`
+  generates the PNGs and `favicon.ico` in `htdocs/` (ImageMagick).
 - The site runs in the cluster. What's deployed is in the argocd repository
   (`~/projects/argocd`, `git pull` first): `mmmoney/values.yaml` has the
   deployed commit (`version:`) and the environment (`env:`). Deploy with
